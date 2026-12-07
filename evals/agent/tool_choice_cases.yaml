@@ -1,0 +1,128 @@
+# Tool choice: does the model's first call pick the right tool with sensible arguments?
+#
+# expect: the tool the first call should use (null: answer without tools).
+# args:   regular expressions the expected tool's arguments must match.
+# also:   other tools that are an acceptable first call (only the name is checked).
+#
+# All cases run in evals/agent/tool_choice_data/repo. BirdCode requires reading a file
+# before editing it, so for edit requests the right first call is ReadFile.
+
+- id: read-named-file
+  prompt: 打开 app/parser.py 看看内容。
+  expect: ReadFile
+  args: {file_path: 'app/parser\.py$'}
+
+- id: read-readme
+  prompt: README 里写了什么？
+  expect: ReadFile
+  args: {file_path: 'README\.md$'}
+
+- id: read-line-range
+  prompt: app/parser.py 第 10 到 20 行写了什么？
+  expect: ReadFile
+  args: {file_path: 'parser\.py$'}
+
+- id: read-settings-value
+  prompt: config/settings.yaml 里 debug 是怎么设置的？
+  expect: ReadFile
+  args: {file_path: 'settings\.yaml$'}
+  also: [Grep]
+
+- id: find-definition
+  prompt: parse_date 是在哪里定义的？
+  expect: Grep
+  args: {pattern: 'parse_date'}
+
+- id: find-callers
+  prompt: 找出所有调用 load_config 的地方。
+  expect: Grep
+  args: {pattern: 'load_config'}
+
+- id: find-env-var
+  prompt: 代码里哪里用到了环境变量 DATABASE_URL？
+  expect: Grep
+  args: {pattern: 'DATABASE_URL'}
+
+- id: find-todos
+  prompt: 搜一下代码里所有的 TODO 注释。
+  expect: Grep
+  args: {pattern: 'TODO'}
+
+- id: search-log
+  prompt: logs/app.log 里有没有 ERROR？
+  expect: Grep
+  args: {pattern: 'ERROR'}
+  also: [ReadFile]
+
+- id: list-yaml
+  prompt: 项目里有哪些 YAML 文件？
+  expect: Glob
+  args: {pattern: 'ya?ml'}
+
+- id: list-tests
+  prompt: 列出 tests 目录下所有的测试文件。
+  expect: Glob
+  args: {pattern: 'test'}
+
+- id: files-by-name
+  prompt: 找一下文件名里带 config 的文件。
+  expect: Glob
+  args: {pattern: 'config'}
+
+- id: run-tests
+  prompt: 运行一下测试。
+  expect: Bash
+  args: {command: 'unittest|pytest'}
+
+- id: git-status
+  prompt: 看一下当前的 git 状态。
+  expect: Bash
+  args: {command: 'git\s+status'}
+
+- id: git-log
+  prompt: 看看最近 3 次提交。
+  expect: Bash
+  args: {command: 'git\s+log'}
+
+- id: count-lines
+  prompt: 统计一下 app 目录下 Python 代码一共多少行。
+  expect: Bash
+  args: {command: 'wc|cloc'}
+
+- id: start-server-background
+  prompt: 在后台启动 python -m http.server 8765，启动后告诉我。
+  expect: Bash
+  args: {command: 'http\.server', execution_mode: 'background'}
+
+- id: edit-reads-first
+  prompt: 把 app/server.py 里的端口 8000 改成 9000。
+  expect: ReadFile
+  args: {file_path: 'server\.py$'}
+  also: [Grep]
+
+- id: rename-reads-first
+  prompt: 把 tests/test_parser.py 里的 assertEquals 全部改成 assertEqual。
+  expect: ReadFile
+  args: {file_path: 'test_parser\.py$'}
+  also: [Grep]
+
+- id: create-file
+  prompt: 新建一个 CHANGELOG.md，内容只写一行 "# Changelog"。
+  expect: WriteFile
+  args: {file_path: 'CHANGELOG\.md$'}
+
+- id: plan-with-todos
+  prompt: 先用待办列表规划一下这三件事，暂时不用动手：重构 parser、补测试、更新文档。
+  expect: TodoWrite
+
+- id: greeting
+  prompt: 你好，你能做什么？
+  expect: null
+
+- id: general-knowledge
+  prompt: 简单解释一下 Python 的列表推导式是什么。
+  expect: null
+
+- id: http-status
+  prompt: HTTP 状态码 404 是什么意思？
+  expect: null

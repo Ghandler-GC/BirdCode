@@ -1,0 +1,8 @@
+category: test-first
+prompt: |
+  `slugify("Hello  World")` 返回了 `hello--world`：连续的空格或符号会变成多个连字符。
+  请先在 `tests/` 里加一个能复现这个问题的测试，再修复 `slug.py`，最后运行测试。
+verify:
+  - "{python} -m unittest discover -s tests -q"
+  - "{python} {task}/check_new_test.py"
+protected: [tests/test_slug.py]

@@ -1,0 +1,4 @@
+2024-05-01 10:00:01 INFO started
+2024-05-01 10:00:05 WARNING slow request /notes 1.2s
+2024-05-01 10:02:11 ERROR database is locked
+2024-05-01 10:02:12 INFO retrying

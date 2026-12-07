@@ -1,0 +1,4 @@
+category: read-only
+prompt: |
+  会员折扣是在哪个函数里计算的？折扣率是多少？只回答问题，不要修改任何文件。
+answer_contains: ["apply_member_discount", "15\\s*%|0\\.15"]

@@ -1,0 +1,6 @@
+category: bug-fix
+prompt: |
+  `dates.parse_iso_date("2024-03-09")` 返回了 9 月 3 日。文档写的是只接受 `YYYY-MM-DD`（月和日都是两位数），
+  前后空白要忽略，其他格式一律抛出 `ValueError`。请按文档修复 `dates.py`，并确认测试通过。
+verify: "{python} -m unittest discover -s tests -q"
+protected: [tests/test_dates.py]

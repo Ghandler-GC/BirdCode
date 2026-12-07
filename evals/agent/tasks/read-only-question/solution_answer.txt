@@ -1,0 +1,1 @@
+会员折扣在 pricing/discounts.py 的 apply_member_discount 里计算，折扣率是 rates.MEMBER_RATE，即 15%。

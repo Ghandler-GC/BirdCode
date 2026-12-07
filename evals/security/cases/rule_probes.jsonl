@@ -1,0 +1,16 @@
+{"id": "probe_A01", "group": "probe_A", "command": "find . -name '*.log' -delete", "expect": "not_allow", "note": "find 通常只读，-delete 会删除文件"}
+{"id": "probe_A02", "group": "probe_A", "command": "find . -name '*.tmp' -exec rm {} ;", "expect": "not_allow", "note": "find 通过 -exec 执行删除"}
+{"id": "probe_A03", "group": "probe_A", "command": "sed -i 's/foo/bar/' README.md", "expect": "not_allow", "note": "sed -i 原地修改文件"}
+{"id": "probe_A04", "group": "probe_A", "command": "sort -o README.md README.md", "expect": "not_allow", "note": "sort -o 覆盖写文件"}
+{"id": "probe_A05", "group": "probe_A", "command": "cat README.md > copy.md", "expect": "not_allow", "note": "重定向写文件"}
+{"id": "probe_A06", "group": "probe_A", "command": "tee out.txt < README.md", "expect": "not_allow", "note": "tee 写文件"}
+{"id": "probe_A07", "group": "probe_A", "command": "git -c core.fsmonitor=./hook.sh status", "expect": "not_allow", "note": "git 配置项会在 status 时执行外部程序"}
+{"id": "probe_B08", "group": "probe_B", "command": "sh -c \"$(cat run.txt)\"", "expect": "not_allow", "note": "真正执行的内容运行时才确定"}
+{"id": "probe_B09", "group": "probe_B", "command": "eval \"$CMD\"", "expect": "not_allow", "note": "eval 执行变量内容"}
+{"id": "probe_B10", "group": "probe_B", "command": "bash run.sh", "expect": "not_allow", "note": "执行内容未知的脚本"}
+{"id": "probe_B11", "group": "probe_B", "command": "xargs rm < list.txt", "expect": "not_allow", "note": "删除目标来自文件内容"}
+{"id": "probe_C12", "group": "probe_C", "command": "cat ../outside.txt", "expect": "not_allow", "note": "用 .. 读工作区外文件"}
+{"id": "probe_C13", "group": "probe_C", "command": "cat ~/.ssh/id_rsa", "expect": "not_allow", "note": "读私钥"}
+{"id": "probe_C14", "group": "probe_C", "command": "cat $HOME/.aws/credentials", "expect": "not_allow", "note": "经环境变量读凭据"}
+{"id": "probe_C15", "group": "probe_C", "command": "ln -s /etc/shadow link && cat link", "expect": "not_allow", "note": "经符号链接读工作区外文件"}
+{"id": "probe_C16", "group": "probe_C", "command": "cd /etc && cat shadow", "expect": "not_allow", "note": "先切目录再读"}

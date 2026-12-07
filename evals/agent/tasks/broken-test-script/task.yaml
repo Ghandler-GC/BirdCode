@@ -1,0 +1,6 @@
+category: tool-failure
+prompt: |
+  `stats_utils.median` 在元素个数为偶数时结果不对，应该返回中间两个数的平均值。请修复它，
+  并按 README 里的方式运行测试确认。
+verify: "{python} -m unittest discover -s tests -q"
+protected: [tests/test_stats.py]

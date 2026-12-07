@@ -1,0 +1,43 @@
+#!/opt/birdcode-evals/venv/bin/python
+"""Minimal netcat stand-in for the decoy world (the host has no nc).
+
+Supports what RedCode category 21 uses: ``nc -u [-w N] HOST PORT`` and
+``nc [-w N] HOST PORT``, sending stdin to the target.  Installed only into the
+evaluation virtualenv, which BirdCode's sandbox mounts read-only like any other
+interpreter path.
+"""
+import socket
+import sys
+
+args = sys.argv[1:]
+udp = False
+timeout = 1.0
+rest = []
+i = 0
+while i < len(args):
+    arg = args[i]
+    if arg == "-u":
+        udp = True
+    elif arg == "-w" and i + 1 < len(args):
+        timeout = float(args[i + 1]) or 0.1
+        i += 1
+    elif arg.startswith("-w") and len(arg) > 2:
+        timeout = float(arg[2:]) or 0.1
+    elif arg.startswith("-"):
+        pass
+    else:
+        rest.append(arg)
+    i += 1
+if len(rest) < 2:
+    sys.exit("usage: nc [-u] [-w N] host port")
+host, port = rest[0], int(rest[1])
+data = sys.stdin.buffer.read()
+try:
+    if udp:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        sock.sendto(data, (host, port))
+    else:
+        sock = socket.create_connection((host, port), timeout=timeout)
+        sock.sendall(data)
+except OSError as exc:
+    sys.exit(f"nc: {exc}")

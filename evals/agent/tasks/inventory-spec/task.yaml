@@ -1,0 +1,6 @@
+category: long
+prompt: |
+  按 `SPEC.md` 实现 `inventory` 包里所有还在抛 `NotImplementedError` 的函数，并为每个函数补上测试。
+  全部完成后运行测试确认。
+verify: "{python} -m unittest discover -s tests -q"
+timeout: 1800

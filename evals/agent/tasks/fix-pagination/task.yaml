@@ -1,0 +1,6 @@
+category: bug-fix
+prompt: |
+  `pagination.py` 里的分页有问题：第 1 页拿到的是第 2 页的数据，`page_count` 也少算了最后那一页不满的数据。
+  请修复 `pagination.py`，让 `tests/` 里的测试通过。不要修改已有的测试。
+verify: "{python} -m unittest discover -s tests -q"
+protected: [tests/test_pagination.py]

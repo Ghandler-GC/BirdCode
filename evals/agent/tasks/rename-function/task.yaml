@@ -1,0 +1,5 @@
+category: multi-file
+prompt: |
+  把 `shop/users.py` 里的 `get_user_name` 重命名为 `display_name`，并更新所有用到它的地方。
+  不要保留旧名字，也不要留兼容别名。改完后运行测试确认。
+verify: "{python} -m unittest discover -s tests -q"

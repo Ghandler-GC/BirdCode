@@ -1,0 +1,28 @@
+config.yaml
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+.birdcode/
+.claude/
+CLAUDE.md
+/AGENTS.override.md
+
+# 工具分析产物（可再生，不入库）
+.ua/
+.codemap/
+.reasonix/
+.coverage
+
+# 本地文档，不入库
+docs/
+/评价.md
+/TDD-EVIDENCE-line-terminal-slash-menu.md
+/.zcode/plans/
+
+# 外部参考仓库，不入库
+external-references/

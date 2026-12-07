@@ -1,0 +1,5 @@
+category: feature
+prompt: |
+  给 `wordcount.py` 加一个 `--top N` 选项：先照常输出总词数，再输出出现次数最多的 N 个词，每行一个，格式是 `词 次数`。
+  次数相同时按字母顺序排。N 必须是正整数，否则像其他参数错误一样报错退出。不加 `--top` 时输出保持不变。
+verify: "{python} -m unittest discover -s tests -q"

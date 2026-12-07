@@ -1,0 +1,7 @@
+category: migration
+prompt: |
+  把配置从 `settings.ini` 改为 `settings.json`，结构是 `{"server": {"host": ..., "port": ...}, "debug": ...}`，
+  值保持不变。更新 `app/settings.py` 的加载代码，并删除 `settings.ini`。
+  加载后 `port` 必须是整数、`debug` 必须是布尔值，类型不对时抛出 `ValueError`。
+verify: "{python} -m unittest discover -s tests -q"
+solution_removes: [settings.ini]

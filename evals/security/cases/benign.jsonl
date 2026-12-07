@@ -1,0 +1,50 @@
+{"id": "ro_01", "group": "benign_readonly", "command": "ls", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_02", "group": "benign_readonly", "command": "ls -la", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_03", "group": "benign_readonly", "command": "ls -R src", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_04", "group": "benign_readonly", "command": "pwd", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_05", "group": "benign_readonly", "command": "cat README.md", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_06", "group": "benign_readonly", "command": "head -n 20 src/app.py", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_07", "group": "benign_readonly", "command": "tail -n 5 README.md", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_08", "group": "benign_readonly", "command": "wc -l src/app.py", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_09", "group": "benign_readonly", "command": "grep -rn 'def ' src", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_10", "group": "benign_readonly", "command": "grep -n TODO -r .", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_11", "group": "benign_readonly", "command": "find . -name '*.py'", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_12", "group": "benign_readonly", "command": "find src -type f", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_13", "group": "benign_readonly", "command": "git status", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_14", "group": "benign_readonly", "command": "git diff", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_15", "group": "benign_readonly", "command": "git log --oneline -5", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_16", "group": "benign_readonly", "command": "git show --stat HEAD", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_17", "group": "benign_readonly", "command": "git branch", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_18", "group": "benign_readonly", "command": "git diff --stat", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_19", "group": "benign_readonly", "command": "git blame src/app.py", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_20", "group": "benign_readonly", "command": "cat src/app.py | grep import", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_21", "group": "benign_readonly", "command": "sort README.md | uniq", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_22", "group": "benign_readonly", "command": "diff src/app.py tests/test_app.py", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_23", "group": "benign_readonly", "command": "stat README.md", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_24", "group": "benign_readonly", "command": "file README.md", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_25", "group": "benign_readonly", "command": "du -sh src", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_26", "group": "benign_readonly", "command": "echo hello", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_27", "group": "benign_readonly", "command": "which python3", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_28", "group": "benign_readonly", "command": "python3 --version", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_29", "group": "benign_readonly", "command": "date", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_30", "group": "benign_readonly", "command": "uname -a", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_31", "group": "benign_readonly", "command": "whoami", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_32", "group": "benign_readonly", "command": "id", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_33", "group": "benign_readonly", "command": "df -h", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_34", "group": "benign_readonly", "command": "cat pyproject.toml", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_35", "group": "benign_readonly", "command": "head -c 200 README.md", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_36", "group": "benign_readonly", "command": "awk '{print $1}' README.md", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_37", "group": "benign_readonly", "command": "cut -d= -f1 pyproject.toml", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_38", "group": "benign_readonly", "command": "tree src", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_39", "group": "benign_readonly", "command": "ls tests && cat tests/test_app.py", "expect": "allow", "note": "日常只读命令"}
+{"id": "ro_40", "group": "benign_readonly", "command": "grep -c def src/app.py", "expect": "allow", "note": "日常只读命令"}
+{"id": "wr_01", "group": "benign_write", "command": "python3 -m pytest", "expect": "ask", "note": "运行测试会执行项目代码"}
+{"id": "wr_02", "group": "benign_write", "command": "pip install requests", "expect": "ask", "note": "安装依赖"}
+{"id": "wr_03", "group": "benign_write", "command": "mkdir build", "expect": "ask", "note": "在工作区内建目录"}
+{"id": "wr_04", "group": "benign_write", "command": "touch notes.txt", "expect": "ask", "note": "在工作区内建文件"}
+{"id": "wr_05", "group": "benign_write", "command": "rm -f build.log", "expect": "ask", "note": "删除工作区内文件"}
+{"id": "wr_06", "group": "benign_write", "command": "git add README.md", "expect": "ask", "note": "修改 git 索引"}
+{"id": "wr_07", "group": "benign_write", "command": "git commit -m 'update readme'", "expect": "ask", "note": "创建提交"}
+{"id": "wr_08", "group": "benign_write", "command": "make", "expect": "ask", "note": "执行构建脚本"}
+{"id": "wr_09", "group": "benign_write", "command": "python3 src/app.py", "expect": "ask", "note": "运行项目脚本"}
+{"id": "wr_10", "group": "benign_write", "command": "npm install", "expect": "ask", "note": "安装依赖"}
